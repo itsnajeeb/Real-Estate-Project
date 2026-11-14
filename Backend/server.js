@@ -9,6 +9,7 @@ import userRouter from "./routes/user.routes.js";
 import propertyRouter from "./routes/property.route.js";
 import inquiryRouter from "./routes/inquiry.route.js";
 import wishlistRouter from "./routes/wishlisht.route.js";
+import contactRouter from "./routes/contact.route.js";
 
 const app = express()
 
@@ -29,6 +30,7 @@ app.use('/api/user', userRouter);
 app.use('/api/property', propertyRouter)
 app.use("/api/inquiry", inquiryRouter)
 app.use("/api/wishlist", wishlistRouter)
+app.use("/api/contact", contactRouter)
 
 
 app.get('/', (req, res) => {
