@@ -11,6 +11,7 @@ import inquiryRouter from "./routes/inquiry.route.js";
 import wishlistRouter from "./routes/wishlisht.route.js";
 import contactRouter from "./routes/contact.route.js";
 import adminRouter from "./routes/admin.route.js";
+import chatRouter from "./routes/chat.route.js";
 
 const app = express()
 
@@ -20,10 +21,29 @@ const PORT = 5000;
 connectDB()
 
 
-// Middleware
-app.use(cors())
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }));
+const allowedOrigins = [
+    "http://localhost:5173",
+    // Add your deployed frontend URL here
+];
+
+app.use(
+    cors({
+        origin: (origin, callback) => {
+            if (!origin || allowedOrigins.includes(origin)) {
+                return callback(null, true);
+            }
+
+            return callback(new Error("Not allowed by CORS"));
+        },
+        credentials: true,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+    })
+);
+
+// Body parsers
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 // Routes
 app.use('/api/auth', authRouter);
@@ -31,6 +51,7 @@ app.use('/api/user', userRouter);
 app.use('/api/property', propertyRouter);
 app.use("/api/inquiry", inquiryRouter);
 app.use("/api/wishlist", wishlistRouter);
+app.use("/api/chat", chatRouter);
 app.use("/api/contact", contactRouter);
 app.use("/api/admin", adminRouter);
 
