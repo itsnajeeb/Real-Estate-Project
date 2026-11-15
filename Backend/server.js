@@ -10,6 +10,7 @@ import propertyRouter from "./routes/property.route.js";
 import inquiryRouter from "./routes/inquiry.route.js";
 import wishlistRouter from "./routes/wishlisht.route.js";
 import contactRouter from "./routes/contact.route.js";
+import adminRouter from "./routes/admin.route.js";
 
 const app = express()
 
@@ -27,10 +28,11 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
-app.use('/api/property', propertyRouter)
-app.use("/api/inquiry", inquiryRouter)
-app.use("/api/wishlist", wishlistRouter)
-app.use("/api/contact", contactRouter)
+app.use('/api/property', propertyRouter);
+app.use("/api/inquiry", inquiryRouter);
+app.use("/api/wishlist", wishlistRouter);
+app.use("/api/contact", contactRouter);
+app.use("/api/admin", adminRouter);
 
 
 app.get('/', (req, res) => {
