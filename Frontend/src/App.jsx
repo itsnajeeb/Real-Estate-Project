@@ -1,10 +1,12 @@
-import React from 'react'
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import LandingPage from './pages/Shared/LandingPage'
 
 const App = () => {
   return (
-    <div>
-      <h1 className='text-red-700 text-5xl'>Heelwo</h1>
-    </div>
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+    </Routes>
   )
 }
 
