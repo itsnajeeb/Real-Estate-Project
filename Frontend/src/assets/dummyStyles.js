@@ -617,8 +617,10 @@ export const landingPageStyles = {
   container: "container ",
 
   // Hero section
+  // heroSection:
+  //   "fade-in items-center justify-center  hero-section pt-32 pb-16 xl:px-40 md:px-20 flex items-center gap-16 overflow-hidden md:flex-col lg:flex-col xl:flex-row max-lg:flex-col max-lg:text-center max-lg:pt-28 max-lg:pb-8 max-lg:px-4 max-lg:gap-8", 
   heroSection:
-    "fade-in items-center justify-center  hero-section pt-32 pb-16 xl:px-40 md:px-20 flex items-center gap-16 overflow-hidden md:flex-col lg:flex-col xl:flex-row max-lg:flex-col max-lg:text-center max-lg:pt-28 max-lg:pb-8 max-lg:px-4 max-lg:gap-8",
+    "fade-in items-center justify-center  hero-section pt-32 pb-16  md:px-20 flex items-center gap-16 overflow-hidden md:flex-col lg:flex-col xl:flex-row max-lg:flex-col max-lg:text-center max-lg:pt-28 max-lg:pb-8 max-lg:px-4 max-lg:gap-8",
   heroContent:
     "hero-content flex-1 max-lg:flex max-lg:flex-col max-lg:items-center",
   badge: "badge bg-primary-light text-primary-dark mb-6 inline-block",
@@ -667,7 +669,7 @@ export const landingPageStyles = {
   preApproved: "badge bg-primary/10 text-primary text-[0.625rem]",
 
   // Category section
-  categorySection: "py-24 bg-bg-alt",
+  categorySection: "py-24 bg-bg-alt md:px-20",
   categoryHeader:
     "category-header flex justify-between items-end mb-12 max-sm:flex-col max-sm:items-start max-sm:gap-6",
   categoryHeaderText: "max-w-[500px]",
