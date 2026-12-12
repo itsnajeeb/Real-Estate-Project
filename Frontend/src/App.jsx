@@ -7,16 +7,20 @@ import Register from './pages/Auth/Register'
 import VerifyEmail from './pages/Auth/VerifyEmail'
 import Login from './pages/Auth/Login'
 import ForgotPassword from './pages/Auth/ForgotPassword'
+import ResetPassword from './pages/Auth/ResetPassword'
 
 const App = () => {
   return (
     <div>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path='/register' element={<Register />} />
         <Route path='/login' element={<Login/>}/>
         <Route path='/forgot-password' element={<ForgotPassword/>}/>
-        <Route path='/register' element={<Register />} />
         <Route path='/verify-email' element={<VerifyEmail />} />
+        <Route path='/reset-password/:token' element={<ResetPassword/>}/>
+
+
+        <Route path="/" element={<LandingPage />} />
         <Route path='/properties' element={<Properties />} />
         <Route path='/property/:id' element={<PropertyDetails />} />
       </Routes>
