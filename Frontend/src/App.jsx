@@ -9,6 +9,8 @@ import Login from './pages/Auth/Login'
 import ForgotPassword from './pages/Auth/ForgotPassword'
 import ResetPassword from './pages/Auth/ResetPassword'
 import Profile from './pages/Shared/Profile'
+import AdminDashboard from './pages/admin/adminDashboard'
+import AdminLayout from './components/AdminLayout'
 
 const App = () => {
   return (
@@ -20,13 +22,17 @@ const App = () => {
         <Route path='/verify-email' element={<VerifyEmail />} />
         <Route path='/reset-password/:token' element={<ResetPassword />} />
 
-
         <Route path="/" element={<LandingPage />} />
         <Route path='/properties' element={<Properties />} />
         <Route path='/property/:id' element={<PropertyDetails />} />
 
-
         <Route path='/profile' element={<Profile />} />
+
+        <Route element={<AdminLayout />}>
+          <Route path='/admin-dashboard' element={<AdminDashboard />} />
+        </Route>
+
+
       </Routes>
     </div>
   )
