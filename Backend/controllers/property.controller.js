@@ -46,12 +46,10 @@ export const addProperty = async (req, res) => {
 
         if (req.files && req.files.length > 0) {
             for (const file of req.files) {
-                const result = await uploadToCloudinary(
-                    file.buffer,
-                    "properties"
-                );
-
-                imageUrls.push(result.secure_url);
+                const result = await uploadToCloudinary(file.buffer, "realEstate/property-image");
+                if (result?.secure_url) {
+                    uploadedImages.push(result.secure_url);
+                }
             }
         }
 

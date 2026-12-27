@@ -65,6 +65,13 @@ export const getPublicProfile = async (req, res) => {
 // UPDATE USER PROFILE
 export const updateProfile = async (req, res) => {
     try {
+        if (req.fileValidationError) {
+            return res.status(400).json({
+                success: false,
+                message: req.fileValidationError,
+            });
+        }
+
         const { name, phone, address, removeProfilePic } = req.body;
 
         const user = await User.findById(req.user._id);
@@ -76,48 +83,48 @@ export const updateProfile = async (req, res) => {
             });
         }
 
-        // Update basic information
-        if (name !== undefined) {
+        if (typeof name === "string") {
             user.name = name.trim();
         }
 
-        if (phone !== undefined) {
+        if (typeof phone === "string") {
             user.phone = phone.trim();
         }
 
-        if (address !== undefined) {
+        if (typeof address === "string") {
             user.address = address.trim();
         }
 
-        // Remove profile picture
-        if (removeProfilePic === "true" || removeProfilePic === true) {
+        if (req.file) {
+            const result = await uploadToCloudinary(req.file.buffer, "realEstate/profile-pic");
+            if (!result?.secure_url) {
+                return res.status(500).json({
+                    success: false,
+                    message: "Image upload failed",
+                });
+            }
+            user.profilePic = result.secure_url;
+        } else if (removeProfilePic === "true" || removeProfilePic === true) {
             user.profilePic = null;
         }
 
-        // Upload new profile picture
-        else if (req.file) {
-
-            const result = await uploadToCloudinary(
-                req.file.buffer,
-                "profiles"
-            );
-
-            user.profilePic = result.secure_url;
-        }
-
         const updatedUser = await user.save();
+        const { password, ...safeUser } = updatedUser.toObject();
 
         return res.status(200).json({
             success: true,
             message: "Profile updated successfully",
-            user: {
-                ...updatedUser.toObject(),
-                password: undefined,
-            },
+            user: safeUser,
         });
-
     } catch (error) {
-        console.error("Profile Update Error:", error.message);
+        console.error("Profile Update Error:", error);
+
+        if (error.code === "LIMIT_FILE_SIZE") {
+            return res.status(400).json({
+                success: false,
+                message: "Image size must be 5 MB or less",
+            });
+        }
 
         return res.status(500).json({
             success: false,

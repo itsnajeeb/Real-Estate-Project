@@ -8,21 +8,25 @@ import VerifyEmail from './pages/Auth/VerifyEmail'
 import Login from './pages/Auth/Login'
 import ForgotPassword from './pages/Auth/ForgotPassword'
 import ResetPassword from './pages/Auth/ResetPassword'
+import Profile from './pages/Shared/Profile'
 
 const App = () => {
   return (
     <div>
       <Routes>
         <Route path='/register' element={<Register />} />
-        <Route path='/login' element={<Login/>}/>
-        <Route path='/forgot-password' element={<ForgotPassword/>}/>
+        <Route path='/login' element={<Login />} />
+        <Route path='/forgot-password' element={<ForgotPassword />} />
         <Route path='/verify-email' element={<VerifyEmail />} />
-        <Route path='/reset-password/:token' element={<ResetPassword/>}/>
+        <Route path='/reset-password/:token' element={<ResetPassword />} />
 
 
         <Route path="/" element={<LandingPage />} />
         <Route path='/properties' element={<Properties />} />
         <Route path='/property/:id' element={<PropertyDetails />} />
+
+
+        <Route path='/profile' element={<Profile />} />
       </Routes>
     </div>
   )

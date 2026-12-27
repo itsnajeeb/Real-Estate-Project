@@ -1,4 +1,3 @@
-
 import multer from "multer";
 
 const storage = multer.memoryStorage();
@@ -10,9 +9,9 @@ const upload = multer({
     },
     fileFilter: (req, file, cb) => {
         if (!file.mimetype.startsWith("image/")) {
-            return cb(new Error("Only image files are allowed"));
+            req.fileValidationError = "Only image files are allowed";
+            return cb(null, false);
         }
-
         cb(null, true);
     },
 });
